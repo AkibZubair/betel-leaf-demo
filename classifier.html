@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Classify the visual condition of a betel leaf using a whole-leaf photo with optional microscope views.">
+    <title>Betel Leaf Study | Classifier</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="classifier.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="Betel Leaf Study home">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span>Betel Leaf Study</span>
+            </a>
+            <nav aria-label="Main navigation">
+                <a href="index.html">Research</a>
+                <a href="classifier.html" aria-current="page">Classifier</a>
+                <a href="index.html#about">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="container classifier-main">
+        <div class="classifier-intro">
+            <p class="eyebrow">Visual classification demo</p>
+            <h1>Classify a betel leaf</h1>
+            <p class="lede">Start with a whole-leaf photo. Add microscope views of the same leaf to use the fusion model.</p>
+        </div>
+
+        <div class="classifier-grid">
+            <form id="classifier-form" class="panel upload-panel" novalidate>
+                <div class="upload-group">
+                    <div class="group-heading">
+                        <h2>Whole-leaf photo</h2>
+                        <span class="field-state">Required</span>
+                    </div>
+                    <p id="macro-help" class="field-help">Show one entire leaf against a plain white background.</p>
+
+                    <label class="dropzone" id="macro-dropzone">
+                        <input id="macro-input" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png"
+                            aria-label="Upload one whole-leaf photo" aria-describedby="macro-help">
+                        <strong>Choose a whole-leaf photo</strong>
+                        <span>Drop a JPG or PNG here · up to 5 MB</span>
+                    </label>
+                    <div id="macro-preview" class="macro-preview" hidden>
+                        <img id="macro-thumbnail" alt="Uploaded whole-leaf photo">
+                        <div><strong id="macro-name"></strong><p class="field-help">Whole-leaf photo</p></div>
+                        <button type="button" class="text-button" id="remove-macro">Remove</button>
+                    </div>
+                </div>
+
+                <div class="upload-group">
+                    <div class="group-heading">
+                        <h2>Microscope photos</h2>
+                        <span id="micro-count" class="field-state">0 / 9</span>
+                    </div>
+                    <p id="micro-help" class="field-help">Optional. Add up to nine distinct views of the same leaf.</p>
+                    <label class="dropzone dropzone-small" id="micro-dropzone">
+                        <input id="micro-input" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png"
+                            multiple aria-label="Upload microscope photos" aria-describedby="micro-help">
+                        <strong>Add microscope photos</strong>
+                        <span>JPG or PNG · up to 5 MB each</span>
+                    </label>
+                    <ul id="micro-previews" class="upload-thumbnails" aria-label="Selected microscope photos"></ul>
+                    <button type="button" class="text-button" id="clear-micro" hidden>Clear microscope photos</button>
+                </div>
+
+                <div class="form-actions">
+                    <p id="form-error" class="message error-message" role="alert" hidden></p>
+                    <p id="mode-message" class="mode-message">Macro-only mode · E1</p>
+                    <button type="submit" id="classify" class="button button-primary" disabled>Classify leaf</button>
+                </div>
+            </form>
+
+            <div class="classifier-aside">
+                <section class="panel prediction-panel" aria-labelledby="prediction-heading">
+                    <div class="group-heading">
+                        <h2 id="prediction-heading">Prediction</h2>
+                        <span id="model-state" class="field-state">Browser model</span>
+                    </div>
+                    <p id="setup-message" class="message" hidden></p>
+                    <div id="prediction" aria-live="polite" aria-atomic="true">
+                        <p id="empty-result" class="empty-result">Add a whole-leaf photo or load a study example to get started.</p>
+                        <div id="score-result" class="score-result" hidden>
+                            <h3 id="predicted-class"></h3>
+                            <div class="confidence-label">
+                                <label for="confidence-progress">Model confidence</label>
+                                <strong id="confidence-text"></strong>
+                            </div>
+                            <progress id="confidence-progress" max="100"></progress>
+                            <p id="model-use" class="field-help"></p>
+                            <p id="partial-notice" class="message" hidden>Experimental partial-view result. E4 was evaluated with nine microscope photos.</p>
+                        </div>
+                    </div>
+                    <p class="prediction-footnote">The score describes the model’s visual classification. Disease confirmation requires lab testing.</p>
+                </section>
+
+                <section class="panel sample-panel" aria-labelledby="sample-heading">
+                    <h2 id="sample-heading">Try a study example</h2>
+                    <p class="field-help">Each example comes with a whole-leaf photo and nine paired microscope views.</p>
+                    <div class="sample-actions">
+                        <button id="example-healthy" class="button button-secondary" type="button">Visually healthy example</button>
+                        <button id="example-unhealthy" class="button button-secondary" type="button">Visually unhealthy example</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+        <p class="local-note">The first classification downloads the model files. Your photos stay in your browser.</p>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>Betel Leaf Study · Research demonstration</span>
+            <a href="index.html#limitations-title">Study limitations</a>
+        </div>
+    </footer>
+</body>
+</html>
