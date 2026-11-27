@@ -1,0 +1,27 @@
+{
+  "size": 448,
+  "mean": [
+    0.48500001430511475,
+    0.4560000002384186,
+    0.4059999883174896
+  ],
+  "std": [
+    0.2290000021457672,
+    0.2240000069141388,
+    0.22499999403953552
+  ],
+  "threshold": 0.5,
+  "featureCount": 384,
+  "graph": "encoder.onnx",
+  "weightFiles": [
+    "encoder-weights-01.bin",
+    "encoder-weights-02.bin",
+    "encoder-weights-03.bin",
+    "encoder-weights-04.bin",
+    "encoder-weights-05.bin"
+  ],
+  "heads": {
+    "E1": "e1.onnx",
+    "E4": "e4.onnx"
+  }
+}
